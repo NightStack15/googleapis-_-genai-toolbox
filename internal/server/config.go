@@ -13,9 +13,18 @@
 // limitations under the License.
 package server
 
+import (
+	"github.com/googleapis/genai-toolbox/internal/sources"
+	"github.com/googleapis/genai-toolbox/internal/tools"
+)
+
 type Config struct {
-	// address is the address of the interface the server will listen on.
+	// Address is the address of the interface the server will listen on.
 	Address string
-	// port is the port the server will listen on.
+	// Port is the port the server will listen on.
 	Port int
+	// SourceConfigs defines what sources of data are available for tools.
+	SourceConfigs sources.Configs
+	// ToolConfigs defines what tools are available.
+	ToolConfigs tools.Configs
 }
