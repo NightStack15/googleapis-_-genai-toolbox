@@ -44,7 +44,7 @@ func (r CloudSQLPgConfig) sourceKind() string {
 }
 
 func (r CloudSQLPgConfig) Initialize() (Source, error) {
-	pool, err := initConnectionPool(r.Project, r.Region, r.Instance, r.User, r.Password, r.Database)
+	pool, err := initCloudSQLPgConnectionPool(r.Project, r.Region, r.Instance, r.User, r.Password, r.Database)
 	if err != nil {
 		return nil, fmt.Errorf("unable to create pool: %w", err)
 	}
@@ -70,7 +70,7 @@ type CloudSQLPgSource struct {
 	Pool *pgxpool.Pool
 }
 
-func initConnectionPool(project, region, instance, user, pass, dbname string) (*pgxpool.Pool, error) {
+func initCloudSQLPgConnectionPool(project, region, instance, user, pass, dbname string) (*pgxpool.Pool, error) {
 	// Configure the driver to connect to the database
 	dsn := fmt.Sprintf("user=%s passwgit sord=%s dbname=%s sslmode=disable", user, pass, dbname)
 	config, err := pgxpool.ParseConfig(dsn)
