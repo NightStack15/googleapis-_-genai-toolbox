@@ -127,7 +127,6 @@ func (t Tool) Invoke(params tools.ParamValues) (string, error) {
 		return "", fmt.Errorf("fail to get map params: %w", err)
 	}
 
-	fmt.Printf("Invoked tool %s\n", t.Name)
 	var out strings.Builder
 
 	_, err = t.Client.ReadWriteTransaction(context.Background(), func(ctx context.Context, txn *spanner.ReadWriteTransaction) error {
