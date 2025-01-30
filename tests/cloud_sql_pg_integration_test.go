@@ -1,4 +1,4 @@
-//go:build integration && cloudsql
+//go:build integration && cloudsqlpg
 
 //
 // Copyright 2024 Google LLC
@@ -74,18 +74,6 @@ func requireCloudSQLPgVars(t *testing.T) map[string]any {
 }
 
 // Copied over from cloud_sql_pg.go
-func getCloudSQLDialOpts(ip_type string) ([]cloudsqlconn.DialOption, error) {
-	switch strings.ToLower(ip_type) {
-	case "private":
-		return []cloudsqlconn.DialOption{cloudsqlconn.WithPrivateIP()}, nil
-	case "public":
-		return []cloudsqlconn.DialOption{cloudsqlconn.WithPublicIP()}, nil
-	default:
-		return nil, fmt.Errorf("invalid ip_type %s", ip_type)
-	}
-}
-
-// Copied over from cloud_sql_pg.go
 func initCloudSQLPgConnectionPool(project, region, instance, ip_type, user, pass, dbname string) (*pgxpool.Pool, error) {
 	// Configure the driver to connect to the database
 	dsn := fmt.Sprintf("user=%s password=%s dbname=%s sslmode=disable", user, pass, dbname)
@@ -95,7 +83,7 @@ func initCloudSQLPgConnectionPool(project, region, instance, ip_type, user, pass
 	}
 
 	// Create a new dialer with options
-	dialOpts, err := getCloudSQLDialOpts(ip_type)
+	dialOpts, err := GetCloudSQLDialOpts(ip_type)
 	if err != nil {
 		return nil, err
 	}
